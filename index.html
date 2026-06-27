@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>admin-react-core</title>
+    <script>
+      ;(() => {
+        const key = 'admin-core-appearance'
+        const defaults = {
+          theme: 'system',
+          primaryColor: 'slate',
+          radius: 'xl',
+          density: 'comfortable',
+        }
+        const colors = {
+          blue: ['221.2 83.2% 53.3%', '210 40% 98%'],
+          violet: ['262.1 83.3% 57.8%', '210 40% 98%'],
+          emerald: ['142.1 76.2% 36.3%', '355.7 100% 97.3%'],
+          rose: ['346.8 77.2% 49.8%', '355.7 100% 97.3%'],
+          orange: ['24.6 95% 53.1%', '60 9.1% 97.8%'],
+          slate: ['240 5.9% 10%', '0 0% 98%'],
+        }
+        const radii = { sm: '0.5rem', md: '0.75rem', lg: '1rem', xl: '1.25rem' }
+        const densities = {
+          compact: ['2.25rem', '0.75rem', '1rem', '1rem', '0.75rem'],
+          comfortable: ['2.5rem', '1rem', '1.25rem', '2rem', '1rem'],
+          spacious: ['2.75rem', '1.125rem', '1.5rem', '2.5rem', '1.25rem'],
+        }
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || '{}')
+          const stored = parsed.state || parsed
+          const config = { ...defaults, ...stored }
+          const isDark =
+            config.theme === 'dark' ||
+            (config.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+          const color = colors[config.primaryColor] || colors.slate
+          const radius = radii[config.radius] || radii.xl
+          const density = densities[config.density] || densities.comfortable
+          const root = document.documentElement
+          root.classList.remove('light', 'dark')
+          root.classList.add(isDark ? 'dark' : 'light')
+          root.dataset.theme = isDark ? 'dark' : 'light'
+          root.dataset.themeMode = config.theme
+          root.dataset.density = config.density
+          root.style.setProperty('--primary', color[0])
+          root.style.setProperty('--primary-foreground', color[1])
+          root.style.setProperty('--ring', color[0])
+          root.style.setProperty('--radius', radius)
+          root.style.setProperty('--control-height', density[0])
+          root.style.setProperty('--control-px', density[1])
+          root.style.setProperty('--card-padding', density[2])
+          root.style.setProperty('--page-padding', density[3])
+          root.style.setProperty('--layout-gap', density[4])
+        } catch {
+          document.documentElement.classList.remove('dark')
+          document.documentElement.classList.add('light')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

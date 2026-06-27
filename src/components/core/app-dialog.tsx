@@ -1,0 +1,1 @@
+export { Dialog as AppDialog, DialogContent as AppDialogContent, DialogDescription as AppDialogDescription, DialogFooter as AppDialogFooter, DialogHeader as AppDialogHeader, DialogTitle as AppDialogTitle, DialogTrigger as AppDialogTrigger } from '@/components/ui/dialog'
